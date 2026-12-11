@@ -1,7 +1,7 @@
 # AGENTS.md
 
 코딩 에이전트(Claude Code, Codex, Copilot, Cursor 등)가 이 저장소에서 지킬 규칙입니다.
-팀 규칙의 원본은 1번 저장소의 [docs/team-rules.md](https://github.com/umin36/oss_teamproject/blob/main/docs/team-rules.md)이며, 둘이 다르면 원본을 따릅니다.
+팀 규칙의 원본은 1번 저장소의 [docs/team-rules.md](https://github.com/umin36/oss_teamproject/blob/main/docs/team-rules.md)이며, 둘이 다르면 원본을 따릅니다. 단, 아래 "Pull request"의 예외는 이 저장소에서 팀이 합의한 것입니다.
 
 ## 프로젝트
 - `ttak-pul-web`: [ttak-pul](https://github.com/umin36/oss_teamproject) 라이브러리를 브라우저에서 실행해, 스크린샷 여러 장을 긴 이미지 한 장으로 이어 붙이는 웹앱
@@ -47,6 +47,7 @@ pytest -q tests                                             # py/bridge.py 테�
 - `.github/PULL_REQUEST_TEMPLATE.md`의 모든 항목(What, Why, How I tested, AI use, Checklist)을 채웁니다.
 - 관련 이슈를 반드시 `Issue #N`으로 표기합니다. 이슈를 닫는 PR이면 `Closes #N`을 씁니다.
 - 크기: diff 100줄 이하, 함수나 클래스는 최대 1개만 추가합니다. 초기 설정처럼 팀이 합의한 경우만 예외입니다.
+- 예외 (팀 합의): 웹앱 초기 구축 PR 7개(워크플로, `py/bridge.py`, `tests/test_bridge.py`, `worker.js`·`pairs.js`, `index.html`·`style.css`, `list.js`, `app.js`)는 화면이 동작하는 최소 단위로 나눈 것이라, 한 PR에 함수가 여러 개 있어도 됩니다. diff 100줄 상한은 지킵니다. 그 뒤의 PR은 원래 규칙을 따릅니다.
 - `## AI use`에는 사용한 도구, 대상 파일과 함수, 사용 방식(generated / completed / refactored / explained / reviewed)을 적습니다.
 - PR을 올린 뒤 단톡방에 알리는 것은 사람이 합니다. 에이전트는 작성자에게 알림을 잊지 않도록 안내합니다.
 
