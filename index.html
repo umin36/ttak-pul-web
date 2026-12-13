@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>딱풀 – 스크린샷 이어 붙이기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>딱풀</h1>
+    <p>스크롤하며 나눠 찍은 스크린샷을 긴 이미지 한 장으로 이어 붙입니다.
+      사진은 서버로 보내지 않고 이 브라우저 안에서만 처리합니다.</p>
+  </header>
+
+  <main>
+    <section id="pick">
+      <label id="drop" for="files">
+        <strong>스크린샷을 고르거나 여기로 끌어 놓으세요</strong>
+        <span>같은 화면을 위에서 아래로 스크롤하며 찍은 사진 2장 이상 (PNG, JPG)</span>
+      </label>
+      <input id="files" type="file" accept="image/png,image/jpeg" multiple>
+      <ol id="list"></ol>
+      <div class="actions">
+        <button id="run" disabled>이어 붙이기</button>
+        <button id="clear" class="secondary" disabled>모두 지우기</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="pairs" hidden>
+      <h2>확인이 필요한 연결</h2>
+      <p>아래 사진 쌍은 겹치는 위치를 확실히 찾지 못해 이어 붙이지 않았습니다.
+        후보를 고르거나 겹침 높이(px, 상·하단 고정 메뉴를 뺀 본문 기준)를 직접 넣고 다시 합쳐 보세요.</p>
+      <div id="pair-list"></div>
+      <button id="retry">이 높이로 다시 합치기</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2>결과</h2>
+      <p id="summary"></p>
+      <a id="download" class="button" download="ttak-pul.png">PNG로 저장</a>
+      <img id="merged" alt="이어 붙인 결과 이미지">
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/umin36/oss_teamproject">ttak-pul 라이브러리</a> ·
+    <a href="https://github.com/umin36/ttak-pul-web">이 웹앱의 소스</a>
+  </footer>
+  <script src="list.js"></script>
+  <script src="pairs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
