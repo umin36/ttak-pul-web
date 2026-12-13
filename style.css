@@ -9,7 +9,7 @@
 
 body { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { margin: 0 0 4px; }
-header p, footer { color: var(--muted); }
+header p, footer, .muted { color: var(--muted); }
 section { margin-top: 24px; }
 #files { position: absolute; width: 1px; height: 1px; opacity: 0; } /* 숨기되 키보드로는 고를 수 있게 */
 #drop {
