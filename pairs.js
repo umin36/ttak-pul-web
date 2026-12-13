@@ -1,6 +1,4 @@
 // 확인이 필요한 연결: 후보를 고르거나 겹침 높이를 직접 넣어 다시 합치게 합니다.
-let keptHeights = {}; // 쌍 번호 → 사용자가 정한 높이(px). 같은 사진 목록으로 다시 합치는 동안 유지합니다.
-
 function showPairs(report, retry) {
   const inputs = new Map(); // 쌍 번호 → 높이 입력 칸
   const boxes = report.pairs
@@ -14,9 +12,7 @@ function showPairs(report, retry) {
       const input = Object.assign(document.createElement("input"), {
         type: "number",
         min: "0",
-        step: "1",
         placeholder: "겹침 높이(px)",
-        value: keptHeights[pair.index] ?? "",
       });
       const candidates = Object.assign(document.createElement("div"), { className: "candidates" });
       if (pair.candidates.length === 0) {
@@ -39,18 +35,10 @@ function showPairs(report, retry) {
   document.getElementById("pair-list").replaceChildren(...boxes);
   document.getElementById("pairs").hidden = false;
   document.getElementById("retry").onclick = () => {
+    const overrides = {};
     for (const [index, input] of inputs) {
-      // 빈칸은 자동 판단에 맡기고, 값이 있으면 0 이상의 정수만 받습니다 (min, step 검사).
-      if (!input.checkValidity()) return input.reportValidity();
-      if (input.value === "") delete keptHeights[index];
-      else keptHeights[index] = Number(input.value);
+      if (input.value !== "") overrides[index] = Number(input.value);
     }
-    retry({ ...keptHeights });
+    retry(overrides);
   };
-}
-
-function resetPairs() {
-  // 사진을 추가하거나 순서를 바꾸거나 지우면 부릅니다: 쌍 번호가 달라지므로 정한 높이와 확인 화면을 비웁니다.
-  keptHeights = {};
-  document.getElementById("pairs").hidden = true;
 }

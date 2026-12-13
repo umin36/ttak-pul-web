@@ -3,23 +3,23 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 const WHEEL = "wheels/ttak_pul-0.2.0rc1-py3-none-any.whl";
 const WORKDIR = "/tmp/ttak";
 
+importScripts(PYODIDE + "pyodide.js");
+
 async function setup() {
-  importScripts(PYODIDE + "pyodide.js"); // async 함수 안에서 불러야 실패가 아래 catch로 전달됩니다
   self.postMessage({ type: "status", text: "Python 실행 환경을 불러오는 중입니다… (처음 한 번은 10초쯤 걸립니다)" });
   const pyodide = await loadPyodide({ indexURL: PYODIDE });
   await pyodide.loadPackage("micropip");
   self.postMessage({ type: "status", text: "ttak-pul 라이브러리를 설치하는 중입니다…" });
-  await pyodide.pyimport("micropip").install(new URL(WHEEL, self.location).href);
+  const micropip = pyodide.pyimport("micropip");
+  await micropip.install(new URL(WHEEL, self.location).href);
 
-  const response = await fetch(new URL("py/bridge.py", self.location));
-  if (!response.ok) throw new Error(`py/bridge.py를 불러오지 못했습니다 (HTTP ${response.status})`);
-  pyodide.FS.writeFile("/home/pyodide/bridge.py", await response.text());
+  const bridge = await (await fetch(new URL("py/bridge.py", self.location))).text();
+  pyodide.FS.writeFile("/home/pyodide/bridge.py", bridge);
+  self.postMessage({ type: "ready" });
   return { pyodide, merge: pyodide.pyimport("bridge").merge };
 }
 
-const ready = setup(); // 모든 단계가 성공한 뒤에만 ready를, 하나라도 실패하면 바로 error를 보냅니다.
-ready.then(() => self.postMessage({ type: "ready" }),
-  (error) => self.postMessage({ type: "error", text: `준비하지 못했습니다: ${error.message || error}` }));
+const ready = setup();
 
 self.onmessage = async ({ data }) => {
   try {
