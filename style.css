@@ -9,15 +9,15 @@
 
 body { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { margin: 0 0 4px; }
-header p, footer, .muted { color: var(--muted); }
+header p, footer { color: var(--muted); }
 section { margin-top: 24px; }
-
+#files { position: absolute; width: 1px; height: 1px; opacity: 0; } /* 숨기되 키보드로는 고를 수 있게 */
 #drop {
   display: flex; flex-direction: column; gap: 6px; align-items: center;
   padding: 32px 16px; border: 2px dashed var(--line); border-radius: 12px;
   background: #fff; cursor: pointer; text-align: center;
 }
-#drop.over { border-color: var(--accent); background: #eff6ff; }
+#drop.over, #pick:has(#files:focus-visible) #drop { border-color: var(--accent); background: #eff6ff; }
 #drop span { color: var(--muted); font-size: 14px; }
 
 #list { padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -30,9 +30,9 @@ section { margin-top: 24px; }
 #list button { padding: 4px 10px; }
 
 .actions { display: flex; gap: 8px; }
-button {
-  padding: 10px 18px; border: 0; border-radius: 8px; font: inherit;
-  background: var(--accent); color: #fff; cursor: pointer;
+button, a.button {
+  padding: 10px 18px; border: 0; border-radius: 8px; font: inherit; display: inline-block;
+  background: var(--accent); color: #fff; cursor: pointer; text-decoration: none;
 }
 button.secondary { background: #e4e4e7; color: #18181b; }
 button:disabled { opacity: 0.5; cursor: default; }

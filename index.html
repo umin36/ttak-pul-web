@@ -19,7 +19,7 @@
         <strong>스크린샷을 고르거나 여기로 끌어 놓으세요</strong>
         <span>같은 화면을 위에서 아래로 스크롤하며 찍은 사진 2장 이상 (PNG, JPG)</span>
       </label>
-      <input id="files" type="file" accept="image/*" multiple hidden>
+      <input id="files" type="file" accept="image/png,image/jpeg" multiple>
       <ol id="list"></ol>
       <div class="actions">
         <button id="run" disabled>이어 붙이기</button>
@@ -39,7 +39,7 @@
     <section id="result" hidden>
       <h2>결과</h2>
       <p id="summary"></p>
-      <a id="download" download="ttak-pul.png"><button>PNG로 저장</button></a>
+      <a id="download" class="button" download="ttak-pul.png">PNG로 저장</a>
       <img id="merged" alt="이어 붙인 결과 이미지">
     </section>
   </main>
