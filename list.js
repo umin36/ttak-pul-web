@@ -4,9 +4,9 @@ let shots = []; // { file, url }: 위에서 아래로 찍은 순서
 let busy = true; // Python 환경을 불러오는 동안과 합치는 동안 true
 
 function addFiles(files) {
-  // 새로 고른 사진은 파일 이름 순서(숫자는 크기 순)로 정렬해 뒤에 붙입니다.
+  // 새로 고른 PNG·JPG 사진은 파일 이름 순서(숫자는 크기 순)로 정렬해 뒤에 붙입니다.
   const added = [...files]
-    .filter((file) => file.type.startsWith("image/"))
+    .filter((file) => ["image/png", "image/jpeg"].includes(file.type))
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
     .map((file) => ({ file, url: URL.createObjectURL(file) }));
   shots.push(...added);
@@ -36,7 +36,7 @@ function render() {
         textContent: `${index + 1}. ${shot.file.name}`,
       });
       const buttons = [["↑", () => move(index, -1)], ["↓", () => move(index, 1)], ["✕", () => remove(index)]].map(
-        ([label, onclick]) => Object.assign(document.createElement("button"), { className: "secondary", textContent: label, onclick })
+        ([label, onclick]) => Object.assign(document.createElement("button"), { className: "secondary", textContent: label, onclick, disabled: busy })
       );
       item.append(thumb, name, ...buttons);
       return item;
