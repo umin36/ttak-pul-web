@@ -1,0 +1,25 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # wheel과 tests/가 들어오기 전 PR에서도 실패하지 않도록, 있을 때만 설치하고 실행합니다.
+      - run: |
+          if [ -d tests ]; then
+            pip install wheels/*.whl pytest
+            pytest -q tests
+          fi
